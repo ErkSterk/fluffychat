@@ -26,6 +26,7 @@ import 'package:fluffychat/widgets/unread_rooms_badge.dart';
 import '../../utils/stream_extension.dart';
 import 'chat_emoji_picker.dart';
 import 'chat_input_row.dart';
+import 'gif_picker_dialog.dart';
 
 enum _EventContextAction { info, report }
 
@@ -402,6 +403,7 @@ class ChatView extends StatelessWidget {
                                           ReplyDisplay(controller),
                                           ChatInputRow(controller),
                                           ChatEmojiPicker(controller),
+                                          ChatGifPicker(controller),
                                         ],
                                       ),
                               ),

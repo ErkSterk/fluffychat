@@ -170,6 +170,7 @@ class ChatController extends State<ChatPageWithRoom>
   String pendingText = '';
 
   bool showEmojiPicker = false;
+  bool showGifPicker = false;
 
   String? get threadLastEventId {
     final threadId = activeThreadId;
@@ -752,7 +753,18 @@ class ChatController extends State<ChatPageWithRoom>
     }
     setState(() => showEmojiPicker = !showEmojiPicker);
   }
+  void hideGifPicker() {
+    setState(() => showGifPicker = false);
+  }
 
+  void gifPickerAction() {
+    if (showGifPicker) {
+      inputFocus.requestFocus();
+    } else {
+      inputFocus.unfocus();
+    }
+    setState(() => showGifPicker = !showGifPicker);
+  }
   void _inputFocusListener() {
     if (showEmojiPicker && inputFocus.hasFocus) {
       setState(() => showEmojiPicker = false);

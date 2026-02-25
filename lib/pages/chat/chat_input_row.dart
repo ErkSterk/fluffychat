@@ -267,6 +267,36 @@ class ChatInputRow extends StatelessWidget {
                     ),
                   Container(
                     height: height,
+                    width: 48,
+                    alignment: Alignment.center,
+                    child: IconButton(
+                      tooltip: "Gifs",
+                      color: theme.colorScheme.onPrimaryContainer,
+                      icon: PageTransitionSwitcher(
+                        transitionBuilder:
+                            (
+                            Widget child,
+                            Animation<double> primaryAnimation,
+                            Animation<double> secondaryAnimation,
+                            ) {
+                          return SharedAxisTransition(
+                            animation: primaryAnimation,
+                            secondaryAnimation: secondaryAnimation,
+                            transitionType: SharedAxisTransitionType.scaled,
+                            fillColor: Colors.transparent,
+                            child: child,
+                          );
+                        },
+                        child: Icon(
+                          Icons.keyboard,
+                          key: ValueKey(controller.showGifPicker),
+                        ),
+                      ),
+                      onPressed: controller.gifPickerAction,
+                    ),
+                  ),
+                  Container(
+                    height: height,
                     width: height,
                     alignment: Alignment.center,
                     child: IconButton(
